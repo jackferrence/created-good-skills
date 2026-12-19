@@ -12,8 +12,8 @@ Every request needs `Authorization: Bearer $CREATED_GOOD_KEY`. If the variable i
 
 1. Get the user's list. Ask which spellings count. Palm oil can also appear as "palm kernel oil" or "palm olein".
 2. To find products that contain a term: `/products?ingredient=<term>&category=<category>`. Get exact category names from `/categories`.
-3. To find products without a term, fetch the category and filter the results yourself. The API has no exclude filter.
-4. For each product, quote the part of the ingredient text that matched.
+3. For allergen groups and common additives, use identity ids: `/products?category=<category>&without=milk,peanut` excludes products whose ingredient text or may-contain statement names them, and `contains=sesame` keeps only products that list it. Get ids from `/identities` (add `?kind=allergen` or `?kind=additive`). For any other term, fetch the category and filter the results yourself.
+4. For each product, quote the part of the ingredient text that matched. With identity filters, `ingredient_flags` gives the matched `term`.
 
 ## Rules
 
