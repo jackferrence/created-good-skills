@@ -6,11 +6,11 @@ description: Keep a watchlist of barcodes and report when a product's ingredient
 # Label watch
 
 Base URL: `https://ingredients.createdgoodtech.com/api/v1`
-Every request needs `Authorization: Bearer $CREATED_GOOD_KEY`. If the variable is missing, ask the user for their key. Never print it. If the Created Good MCP server is connected, use its tools instead: `search_products` takes the same filters (nutrient limits go in its `min` and `max` objects) and `get_product` takes a `upc` or `id`.
+Every request needs `Authorization: Bearer $CREATED_GOOD_KEY`. If the variable is missing, ask the user for their key. Never print it. If the Created Good MCP server is connected, use its tools instead: `search_products` takes the same filters (nutrient limits go in its `min` and `max` objects) and `get_product` takes a `upc` or `id`. `screen_products` does `/screen` (avoid, upcs or ingredients) and `product_audit` does `/audit`.
 
 ## First check
 
-You do not need saved files to see a past change. For each barcode, call `/research?upc=<digits>`. It compares the ingredient statement in USDA's April 30 and October 29, 2026 releases and returns `comparison`: `text_difference`, `no_flagged_difference`, `single_release` or `withheld_for_review`. Report a `text_difference` with both releases' text. With the MCP server, use `compare_label_releases` instead.
+You do not need saved files to see a past change. For each barcode, call `/label-history?upc=<digits>`. It returns every version of the ingredient statement in USDA releases since December 2019 and, for each change, the ingredients `added` and `removed`, the ingredient identities added and removed, the processing level before and after, and a `confidence` with `reasons`. Report changes with their dates; lead with high-confidence ones and mention the reasons for the rest. To find products that dropped or added an ingredient, use `/label-changes?removed=<identity id>` (or `added=`). With the MCP server, use `label_history` and `find_label_changes`.
 
 ## Ongoing checks
 
