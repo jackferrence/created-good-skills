@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "created-good": {
+      "type": "http",
+      "url": "https://ingredients.createdgoodtech.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.api_key}"
+      }
+    }
+  }
+}

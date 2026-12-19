@@ -1,0 +1,16 @@
+{
+  "name": "created-good",
+  "description": "Created Good food label tools for Claude Code.",
+  "owner": {
+    "name": "Created Good",
+    "url": "https://createdgoodtech.com"
+  },
+  "plugins": [
+    {
+      "name": "created-good",
+      "source": "./",
+      "description": "8 food label skills and the Created Good MCP server: 440,000 US packaged food labels with ingredients, nutrition and a derived processing level.",
+      "version": "1.0.0"
+    }
+  ]
+}

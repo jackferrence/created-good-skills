@@ -1,0 +1,30 @@
+{
+  "name": "created-good",
+  "version": "1.0.0",
+  "description": "8 food label skills and the Created Good MCP server: 440,000 US packaged food labels with ingredients, nutrition and a derived processing level.",
+  "author": {
+    "name": "Created Good",
+    "url": "https://createdgoodtech.com"
+  },
+  "homepage": "https://createdgoodtech.com/skills",
+  "privacyPolicyUrl": "https://createdgoodtech.com/privacy",
+  "icon": ".claude-plugin/icon.png",
+  "license": "MIT",
+  "keywords": [
+    "food",
+    "nutrition",
+    "ingredients",
+    "barcode",
+    "usda",
+    "mcp"
+  ],
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "Created Good API key",
+      "description": "Free key from https://createdgoodtech.com/key. Stored in your credential store.",
+      "required": true,
+      "sensitive": true
+    }
+  }
+}
