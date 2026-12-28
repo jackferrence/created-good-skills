@@ -14,7 +14,7 @@ Every request needs `Authorization: Bearer $CREATED_GOOD_KEY`. If the variable i
 2. Barcode: `GET /deadlines?upc=<barcode>`. Ingredient text: `POST /deadlines` with `Content-Type: application/json` and `{"ingredients": "<text>", "product_type": "food"}`. `product_type` is `food`, `supplement` or `otc_drug`. Never put ingredient text in the web address.
 3. Several products: `{"items": [{"upc": "..."}, {"ingredients": "..."}]}`, up to 10. That needs the Builder plan; a free key checks one per call.
 4. Report `timeline` in this order: `already_in_effect`, `next_30_days`, `later`, `pending_not_law`. For each entry give the date, title, matched text and position, legal status with any court order, the source link and `last_checked`.
-5. Report `possible` separately, with each `why`. It is not a match. Suggest asking the supplier which ingredient it is.
+5. Report `possible` separately, with each `why`. It is not a match. A dated entry can also carry `also_possible`: report that the same way. Suggest asking the supplier which ingredient it is.
 6. If `label_age.warning` is set, say it before the results.
 
 ## Rules
